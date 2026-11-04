@@ -1,0 +1,96 @@
+[
+  {
+    "name": "home",
+    "source": "/Users/admin/Documents/money-inside-out-lab/tmp/lab-shots/credit-fix-d/mark-393-home.png",
+    "target": "public/studio-media/mfio-current/home.webp",
+    "width": 786,
+    "height": 1704
+  },
+  {
+    "name": "roadmap",
+    "source": "/Users/admin/Documents/money-inside-out-lab/tmp/lab-shots/credit-fix-d/mark-393-roadmap.png",
+    "target": "public/studio-media/mfio-current/roadmap.webp",
+    "width": 786,
+    "height": 1704
+  },
+  {
+    "name": "game",
+    "source": "/Users/admin/Documents/money-inside-out-lab/tmp/lab-shots/e1-cs-game-393x852-0-places.png",
+    "target": "public/studio-media/mfio-current/game.webp",
+    "width": 786,
+    "height": 1704
+  },
+  {
+    "name": "mfio-journey-tide",
+    "source": "/Users/admin/Documents/money-inside-out-lab/tmp/lab-shots/csfix-smoke-393x852-c1-tide.png",
+    "target": "public/studio-media/mfio-current/mfio-journey-tide.webp",
+    "width": 786,
+    "height": 1704
+  },
+  {
+    "name": "mfio-journey-reveal",
+    "source": "/Users/admin/Documents/money-inside-out-lab/tmp/lab-shots/e1-d2e-393x852-c4-reveal.png",
+    "target": "public/studio-media/mfio-current/mfio-journey-reveal.webp",
+    "width": 786,
+    "height": 1704
+  },
+  {
+    "name": "harbor",
+    "source": "/Users/admin/Documents/money-inside-out/inputs/upscaled/scenes/harborMorning.png",
+    "target": "public/studio-media/mfio-current/harbor.webp",
+    "width": 2160,
+    "height": 3856,
+    "processing": "Proportional 1200px wide web derivative; no enlargement"
+  },
+  {
+    "name": "garden",
+    "source": "/Users/admin/Documents/money-inside-out-lab/inputs/money-me-time/mmtGardenGrown.png",
+    "target": "public/studio-media/mfio-current/garden.webp",
+    "width": 1536,
+    "height": 2752,
+    "processing": "Proportional 1200px wide web derivative; no enlargement"
+  },
+  {
+    "name": "meadow",
+    "source": "/Users/admin/Documents/money-inside-out-lab/inputs/emergency-fund/hiveMeadowBloom.png",
+    "target": "public/studio-media/mfio-current/meadow.webp",
+    "width": 1536,
+    "height": 2752,
+    "processing": "Proportional 1200px wide web derivative; no enlargement"
+  },
+  {
+    "name": "boat",
+    "source": "/Users/admin/Documents/money-inside-out-lab/native/assets/objects/credit-boat-row.png",
+    "target": "public/studio-media/mfio-current/boat.webp",
+    "width": 640,
+    "height": 283
+  },
+  {
+    "name": "compass",
+    "source": "/Users/admin/Documents/money-inside-out-lab/native/assets/objects/avoid-compass-closed.png",
+    "target": "public/studio-media/mfio-current/compass.webp",
+    "width": 554,
+    "height": 720
+  },
+  {
+    "name": "lighthouse",
+    "source": "/Users/admin/Documents/money-inside-out-lab/outputs/portfolio-design-system/img/obj-spark-lighthouse.png",
+    "target": "public/studio-media/mfio-current/lighthouse.webp",
+    "width": 227,
+    "height": 304
+  },
+  {
+    "name": "savings",
+    "source": "/Users/admin/Documents/money-inside-out-lab/tmp/lab-shots/gate-393x852-efr2-5-5-25.png",
+    "target": "public/studio-media/mfio-current/savings.webp",
+    "width": 786,
+    "height": 1704
+  },
+  {
+    "name": "targets",
+    "source": "/Users/admin/Documents/money-inside-out-lab/tmp/lab-shots/gate-393x852-efr1-4-4-full.png",
+    "target": "public/studio-media/mfio-current/targets.webp",
+    "width": 786,
+    "height": 1704
+  }
+]

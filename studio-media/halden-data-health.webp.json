@@ -1,0 +1,8 @@
+{
+  "type": "user-supplied-screenshot",
+  "source": "/Users/admin/Documents/Up Work Scraper/inputs/portfolio/07-after-data-health.png",
+  "prompt": "User-supplied Halden product demo screenshot 07: data health. Every figure shown is fictional demonstration data. Internal DEMO · FICTIONAL DATA badge preserved.",
+  "processing": "Resized from 3000×2160 to 1800×1296 preserving aspect ratio; WebP quality 88. No crop, retouch or recolour.",
+  "createdAt": "2026-10-12T10:50:57.050Z",
+  "tool": "scripts/prepare-project-media.mjs"
+}

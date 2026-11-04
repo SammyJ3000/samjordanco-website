@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The design system behind Money from the Inside Out: colour, type, components, painted worlds, motion and screens.">
+<meta property="og:title" content="Inside Out Design System">
+<meta property="og:image" content="img/scene-welcome.jpg">
+<title>Inside Out Design System</title>
+
+
+
+<style>
+@font-face{font-family:Newsreader;src:url('/fonts/mfio-newsreader-400.ttf')}
+@font-face{font-family:Figtree;src:url('/fonts/mfio-figtree-400.ttf')}
+
+/* Layout: an editorial scroll set in the app's own system — a painted hero, then colour, type,
+   components (live), worlds, objects, motion, screens. One light world, as the app is light by design. */
+:root {
+  color-scheme: light;
+  --midnight: #0D1B2F;
+  --navy: #2C485E;
+  --slate: #4A5967;
+  --mist: #BEC8D0;
+  --ivory: #FDF9F5;
+  --cream: #F8F3EE;
+  --peach: #FCECDA;
+  --gold: #CF9E66;
+  --line: #E6DED4;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Figtree", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --wrap: 1120px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ivory); color: var(--midnight); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--navy); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+.eyebrow { font: 600 12px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.1; }
+h3 { font-size: 24px; line-height: 1.2; }
+p { margin: 0; }
+.lede { font-size: 19px; line-height: 1.6; color: var(--slate); max-width: 62ch; }
+section { padding-block: clamp(64px, 9vw, 112px); }
+.head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 760px; }
+
+/* HERO */
+.hero { position: relative; overflow: hidden; background: var(--cream); padding-block: 0; }
+.hero-art { position: absolute; inset: 0; background: url(img/scene-welcome.jpg) center 30% / cover no-repeat; }
+.hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(253,249,245,.97) 0%, rgba(253,249,245,.9) 38%, rgba(253,249,245,.25) 70%, rgba(253,249,245,0) 100%); }
+.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 32px; align-items: center; min-height: 640px; padding-block: 72px; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 66px); line-height: 1.04; margin-top: 18px; }
+.hero .lede { margin-top: 22px; color: var(--navy); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 34px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer; font: 600 16px/1 var(--sans); letter-spacing: .005em; text-decoration: none; color: var(--ivory); background: linear-gradient(180deg, #34546C 0%, var(--navy) 100%); box-shadow: 0 6px 18px rgba(13,27,47,.18), inset 0 1px 0 rgba(255,255,255,.12); transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(13,27,47,.22), inset 0 1px 0 rgba(255,255,255,.12); }
+.btn:active { transform: scale(.98); }
+.textbtn { font: 600 16px var(--sans); color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--mist); padding-bottom: 2px; }
+.credit { margin-top: 30px; font-size: 14px; color: var(--slate); }
+.fan { position: relative; height: 560px; }
+.phone { position: absolute; width: 228px; border-radius: 34px; overflow: hidden; background: var(--ivory); box-shadow: 0 30px 60px -18px rgba(13,27,47,.38), 0 0 0 6px rgba(253,249,245,.9); }
+.phone img { width: 100%; }
+.fan .p1 { left: 2%; top: 70px; transform: rotate(-7deg); }
+.fan .p2 { left: 31%; top: 10px; z-index: 2; width: 248px; }
+.fan .p3 { left: 62%; top: 80px; transform: rotate(6deg); }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 30px; font-size: 14px; color: var(--slate); }
+.facts b { display: block; font: 500 26px/1.1 var(--serif); color: var(--midnight); font-variant-numeric: tabular-nums; }
+
+/* PRINCIPLES */
+.principles { background: var(--ivory); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px 40px; }
+.rule { display: grid; gap: 10px; align-content: start; }
+.rule .n { font: 500 15px var(--serif); color: var(--gold); }
+.rule p { color: var(--slate); font-size: 16px; }
+
+/* COLOUR */
+.colour { background: var(--cream); }
+.swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.sw { background: var(--ivory); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 10px 30px -22px rgba(13,27,47,.35); }
+.sw .chip { height: 108px; }
+.sw .meta { padding: 14px 16px 18px; display: grid; gap: 4px; }
+.sw .name { font: 600 15px var(--sans); }
+.sw .hex { font: 500 13px var(--sans); color: var(--slate); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.sw .role { font-size: 14px; line-height: 1.45; color: var(--slate); margin-top: 4px; }
+.ratio { margin-top: 30px; display: grid; gap: 10px; }
+.ratio-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.ratio small { color: var(--slate); font-size: 14px; }
+
+/* TYPE */
+.type-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: start; }
+.specimen { background: var(--cream); border-radius: 24px; padding: clamp(24px, 4vw, 44px); display: grid; gap: 26px; }
+.spec-serif { font: 400 clamp(40px, 5vw, 58px)/1.05 var(--serif); letter-spacing: -.015em; }
+.spec-sans { font: 500 clamp(26px, 3vw, 32px)/1.2 var(--sans); }
+.spec-note { font-size: 15px; color: var(--slate); }
+.scale { display: grid; gap: 0; }
+.scale-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.scale-row:first-child { border-top: 1px solid var(--line); }
+.scale-row .k { font: 500 12px var(--sans); color: var(--slate); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.scale-row .v { min-width: 0; }
+
+/* COMPONENTS */
+.components { background: var(--cream); }
+.comp-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
+.panel { background: var(--ivory); border-radius: 24px; padding: 28px; display: grid; gap: 18px; align-content: start; box-shadow: 0 1px 0 var(--line); min-width: 0; }
+.panel .cap { font-size: 14px; color: var(--slate); line-height: 1.5; }
+.c-6 { grid-column: span 6; } .c-4 { grid-column: span 4; } .c-8 { grid-column: span 8; } .c-12 { grid-column: span 12; }
+.stage { border-radius: 18px; padding: 28px 20px; background: linear-gradient(180deg, #FDF9F5 0%, #F8F3EE 55%, #FCECDA 100%); display: grid; gap: 12px; justify-items: center; }
+.stage.dusk { background: linear-gradient(180deg, #FDF9F5 0%, #F3EEE9 40%, #DCE1E6 100%); }
+.namepill { display: inline-flex; padding: 9px 16px; border-radius: 999px; background: rgba(253,249,245,.86); box-shadow: 0 2px 10px rgba(13,27,47,.08), inset 0 0 0 1px rgba(255,255,255,.7); font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+.tagline { font-size: 14px; color: var(--slate); }
+.pills { display: grid; gap: 9px; width: min(100%, 320px); }
+.pick { width: 100%; min-height: 48px; padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font: 500 16px/1.3 var(--sans); color: var(--ivory); background: linear-gradient(180deg, #34546C, var(--navy)); box-shadow: 0 4px 12px rgba(13,27,47,.14); transition: background .25s ease, color .25s ease, opacity .25s ease, transform .15s ease; }
+.pick:active { transform: scale(.98); }
+.pills.chosen .pick { background: #DCE2E7; color: var(--slate); box-shadow: none; }
+.pills.chosen .pick.on { background: var(--midnight); color: var(--ivory); box-shadow: 0 0 0 1px var(--gold), 0 6px 16px rgba(13,27,47,.22); }
+.pick.on::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-right: 9px; vertical-align: 2px; }
+.door { width: min(100%, 330px); background: var(--ivory); border-radius: 20px; padding: 26px 22px 20px; text-align: center; box-shadow: 0 14px 34px -16px rgba(13,27,47,.32); display: grid; gap: 12px; }
+.door img { width: 46px; margin: 0 auto; }
+.door .why { font: 400 23px/1.22 var(--serif); }
+.door hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
+.door .lab { font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #8A6A44; }
+.door .txt { font-size: 15px; line-height: 1.5; }
+.scale-ui { width: min(100%, 340px); display: grid; gap: 14px; }
+.scale-ui .read { font: 500 21px/1.3 var(--sans); text-align: center; min-height: 2.6em; display: grid; place-items: center; }
+.track { position: relative; height: 26px; border-radius: 999px; background: #DDE2E6; cursor: pointer; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--gold); transition: width .3s cubic-bezier(.2,.8,.2,1); }
+.dot { position: absolute; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(253,249,245,.95); pointer-events: none; }
+.knob { position: absolute; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--ivory); box-shadow: 0 3px 10px rgba(13,27,47,.22); display: grid; place-items: center; transition: left .3s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.knob::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); }
+.ghost { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--navy); background: transparent; pointer-events: none; }
+.anchors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 13px; line-height: 1.3; color: var(--slate); text-align: center; gap: 4px; }
+.scale-ui .said { font-size: 15px; color: var(--navy); text-align: center; min-height: 1.5em; }
+.path { width: min(100%, 360px); display: grid; gap: 10px; }
+.path-top { display: flex; justify-content: space-between; font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #8A6A44; }
+.path-top span:last-child { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px; color: var(--slate); }
+.path-line { position: relative; height: 16px; }
+.path-line::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; border-top: 2px dotted var(--mist); }
+.path-line .done { position: absolute; left: 0; top: 6px; height: 4px; width: 42%; border-radius: 4px; background: var(--gold); opacity: .75; }
+.path-line .here { position: absolute; left: 42%; top: 0; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(207,158,102,.25); }
+.btns { display: grid; gap: 14px; justify-items: center; width: 100%; }
+.btns .btn { width: min(100%, 320px); }
+
+/* WORLDS */
+.worlds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 22px; }
+.world { display: grid; gap: 14px; align-content: start; }
+.world .art { aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; background: var(--cream); }
+.world .art img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; transition: transform .8s ease; }
+.world:hover .art img { transform: scale(1.03); }
+.world h3 { font-size: 22px; }
+.world .mech { font-size: 15px; color: var(--slate); line-height: 1.5; }
+.world .tag { font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #8A6A44; }
+
+/* OBJECTS */
+.objects { background: var(--cream); }
+.obj-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; }
+.obj { background: var(--ivory); border-radius: 18px; aspect-ratio: 1; display: grid; place-items: center; padding: 14px; }
+.obj img { max-height: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(13,27,47,.12)); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.obj:hover img { transform: translateY(-4px) rotate(-2deg); }
+
+/* MOTION */
+.motion-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.mlist { display: grid; gap: 0; }
+.mrow { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.mrow:first-child { border-top: 1px solid var(--line); }
+.mrow .t { font: 500 24px/1 var(--serif); color: var(--navy); font-variant-numeric: tabular-nums; }
+.mrow .t small { display: block; font: 600 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-top: 6px; }
+.mrow b { font-weight: 600; }
+.mrow p { color: var(--slate); font-size: 15px; margin-top: 4px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.pair .phone { position: relative; width: 100%; box-shadow: 0 20px 44px -18px rgba(13,27,47,.34); border-radius: 26px; }
+.pair figcaption { font-size: 14px; color: var(--slate); margin-top: 12px; }
+
+/* SCREENS */
+.screens { background: var(--midnight); color: var(--ivory); }
+.screens .eyebrow { color: var(--mist); }
+.screens .lede { color: #C9D2DA; }
+.strip { display: flex; gap: 20px; overflow-x: auto; padding: 8px 0 26px; scroll-snap-type: x mandatory; scrollbar-color: var(--navy) transparent; }
+.strip figure { margin: 0; flex: 0 0 220px; scroll-snap-align: start; }
+.strip .phone { position: relative; width: 220px; box-shadow: 0 0 0 5px rgba(253,249,245,.08), 0 24px 40px -20px rgba(0,0,0,.6); border-radius: 30px; }
+.strip figcaption { font-size: 14px; color: #C9D2DA; margin-top: 12px; line-height: 1.4; }
+.strip figcaption b { display: block; color: var(--ivory); font-weight: 600; }
+.new { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--gold); color: var(--midnight); font: 600 10px var(--sans); letter-spacing: .1em; text-transform: uppercase; vertical-align: 2px; }
+
+/* CLOSE */
+.close { background: var(--cream); text-align: left; }
+.close-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: center; }
+.tour { display: grid; gap: 10px; }
+.tour a { display: flex; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: 16px; background: var(--ivory); text-decoration: none; color: var(--midnight); box-shadow: 0 1px 0 var(--line); transition: transform .15s ease; }
+.tour a:hover { transform: translateX(3px); }
+.tour a span:last-child { color: var(--slate); font-size: 14px; }
+footer { padding-block: 32px; font-size: 14px; color: var(--slate); background: var(--cream); border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .hero .wrap, .type-grid, .motion-grid, .close-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-art::after { background: linear-gradient(180deg, rgba(253,249,245,.96) 0%, rgba(253,249,245,.86) 55%, rgba(253,249,245,.3) 100%); }
+  .fan { height: 470px; max-width: 520px; width: 100%; margin: 0 auto; }
+  .phone { width: 190px; }
+  .fan .p2 { width: 206px; }
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .c-6, .c-4, .c-8 { grid-column: span 12; }
+}
+@media (max-width: 520px) {
+  .fan { height: 380px; }
+  .phone { width: 150px; border-radius: 24px; }
+  .fan .p2 { width: 164px; left: 28%; }
+  .fan .p3 { left: 56%; }
+  .scale-row { grid-template-columns: 1fr; gap: 6px; }
+  .mrow { grid-template-columns: 1fr; gap: 6px; }
+  .pair { grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media(max-width:600px){.hero .wrap,.head,.close,.rule,.world,footer{text-align:center}.head,.lede{margin-inline:auto}.cta-row,.facts{justify-content:center}.fan{overflow:hidden}}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Design system · Money from the Inside Out</div>
+      <h1>A calm, painted world for the money conversation people avoid.</h1>
+      <p class="lede">Money from the Inside Out is a money-mindset app for credit unions and their members. Short guided journeys help people stop avoiding their finances, get out of debt and build habits that last. I designed the product, the visual system and the illustration direction, and built the app.</p>
+      <div class="cta-row">
+        <a class="btn" href="/work/money-from-the-inside-out/">Back to the project</a>
+        <a class="textbtn" href="#worlds">See the worlds</a>
+      </div>
+      <div class="facts"><div><b>550</b>screens in the current app</div><div><b>React Native</b>design and development</div></div>
+    </div>
+    <div class="fan" aria-label="Three screens from the app">
+      <div class="phone p1"><img src="/studio-media/mfio-current/home.webp" alt="Current home screen with a daily check-in and roadmap"></div>
+      <div class="phone p2"><img src="/studio-media/mfio-current/game.webp" alt="The credit-score boat game: helps or hurts"></div>
+      <div class="phone p3"><img src="/studio-media/mfio-current/savings.webp" alt="An emergency-fund plan with an adjustable monthly contribution"></div>
+    </div>
+  </div>
+</header>
+
+<section class="principles">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">What the system stands on</div>
+      <h2>Money is a stressful subject. The design never adds to it.</h2>
+    </div>
+    <div class="rules">
+      <div class="rule"><span class="n">Lift, not mirror</span><h3>Show the way out</h3><p>A journey about avoidance doesn't sit in a dim room. It opens on a moor at sunrise with a compass in your hand. Each world pictures where the person is heading, not the stress they arrived with.</p></div>
+      <div class="rule"><span class="n">One thing at a time</span><h3>One idea per screen</h3><p>Reading pages wait for a tap anywhere on the screen. Answers move on by themselves after 0.7 seconds, so there's no hunting for a Continue button and no wall of text.</p></div>
+      <div class="rule"><span class="n">Never a flat ground</span><h3>Depth on every screen</h3><p>Words sit in the sky over a painting, with a soft pocket of light behind them where the art gets busy. No page is a white box with text on it.</p></div>
+      <div class="rule"><span class="n">Their words first</span><h3>The person is the hero</h3><p>What someone writes about their own life is set larger than anything else except the headline, and read back to them later in the journey.</p></div>
+      <div class="rule"><span class="n">Small, real steps</span><h3>Kind by default</h3><p>"This is the brave bit. We'll do it together." No maths, no judgement, a Skip on every step, and nothing they type ever leaves the phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="colour" id="colour">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Colour</div>
+      <h2>Eight colours, each with one job.</h2>
+      <p class="lede">The app is light: warm ivory, with Midnight as the ink rather than the mood. The palette stops at eight on purpose. An earlier version drifted to a ninth colour nobody noticed, so every colour now has a written role and lives in one token file.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#0D1B2F"></div><div class="meta"><span class="name">Midnight</span><span class="hex">#0D1B2F</span><span class="role">Headlines, the person's own words, every glyph.</span></div></div>
+      <div class="sw"><div class="chip" style="background:linear-gradient(180deg,#34546C,#2C485E)"></div><div class="meta"><span class="name">Navy</span><span class="hex">#2C485E</span><span class="role">The primary button, with a soft gradient. Subheads and text buttons.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#4A5967"></div><div class="meta"><span class="name">Slate</span><span class="hex">#4A5967</span><span class="role">Support text, captions, what's still ahead.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#BEC8D0"></div><div class="meta"><span class="name">Mist</span><span class="hex">#BEC8D0</span><span class="role">Hairlines, tracks, the points still ahead on the path.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#FDF9F5;box-shadow:inset 0 -1px 0 #E6DED4"></div><div class="meta"><span class="name">Ivory</span><span class="hex">#FDF9F5</span><span class="role">Raised surfaces: cards, rows, fields, sheets.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#F8F3EE;box-shadow:inset 0 -1px 0 #E6DED4"></div><div class="meta"><span class="name">Cream</span><span class="hex">#F8F3EE</span><span class="role">The middle of the sky gradients. Never a whole flat page.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#FCECDA"></div><div class="meta"><span class="name">Peach</span><span class="hex">#FCECDA</span><span class="role">Glows and the sun's highlight. Never behind words.</span></div></div>
+      <div class="sw"><div class="chip" style="background:#CF9E66"></div><div class="meta"><span class="name">Gold</span><span class="hex">#CF9E66</span><span class="role">Progress, the path, the mark on what you chose. Never a button, a ground or type.</span></div></div>
+    </div>
+    <div class="ratio">
+      <div class="ratio-bar" role="img" aria-label="How much of a typical screen each colour covers: mostly ivory and cream, then mist and navy, with small amounts of midnight, slate, peach and gold">
+        <span style="flex:34;background:#FDF9F5"></span><span style="flex:26;background:#F8F3EE"></span><span style="flex:12;background:#BEC8D0"></span><span style="flex:10;background:#2C485E"></span><span style="flex:7;background:#0D1B2F"></span><span style="flex:5;background:#4A5967"></span><span style="flex:4;background:#FCECDA"></span><span style="flex:2;background:#CF9E66"></span>
+      </div>
+      <small>Roughly how much of a typical screen each colour covers. Gold is the smallest share, which is why it reads as progress.</small>
+    </div>
+  </div>
+</section>
+
+<section id="type">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Type</div>
+      <h2>A serif for moments, a sans for everything you read.</h2>
+      <p class="lede">Newsreader carries the headlines: two lines at most, 24pt and up. Figtree carries every question, answer, label and button. Body text is 16 on 24, the size the calmest wellbeing apps read at.</p>
+    </div>
+    <div class="type-grid">
+      <div class="specimen">
+        <div class="eyebrow">Newsreader · display</div>
+        <div class="spec-serif">Values are what you do, not what you believe.</div>
+        <div class="eyebrow" style="margin-top:6px">Figtree · body and controls</div>
+        <div class="spec-sans">What would you most like to know right now?</div>
+        <p class="spec-note">Both lines are from the app. The serif sets the mood; the sans does the asking.</p>
+      </div>
+      <div class="scale">
+        <div class="scale-row"><span class="k">GREETING 34</span><span class="v" style="font:400 34px/1.1 var(--serif)">Good morning.</span></div>
+        <div class="scale-row"><span class="k">MOMENT 30</span><span class="v" style="font:400 30px/1.2 var(--serif)">Every life has a money story.</span></div>
+        <div class="scale-row"><span class="k">HEADLINE 28</span><span class="v" style="font:600 26px/1.25 var(--sans);letter-spacing:-.01em">How are you feeling about debt today?</span></div>
+        <div class="scale-row"><span class="k">THEIR WORDS 21</span><span class="v" style="font:500 21px/1.45 var(--sans)">"I want to stop avoiding my finances."</span></div>
+        <div class="scale-row"><span class="k">BODY 16/24</span><span class="v" style="font:400 16px/1.5 var(--sans)">Your bank's app or website is all you need. Come back when you've looked.</span></div>
+        <div class="scale-row"><span class="k">EYEBROW 11</span><span class="v eyebrow" style="color:#8A6A44">3 of 8 · Break the loop</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="components" id="components">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Components</div>
+      <h2>A small kit, used the same way everywhere.</h2>
+      <p class="lede">These are rebuilt here from the app's own tokens, and they work. Tap an answer, or set the feeling scale.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="panel c-6">
+        <div class="eyebrow">Journey door</div>
+        <div class="stage">
+          <span class="namepill">Stop avoiding my finances</span>
+          <span class="tagline">Look at one number</span>
+          <div class="door">
+            <img src="img/obj-avoid-compass-closed.png" alt="">
+            <div class="lab">Why</div>
+            <div class="why">The goal is to make checking your finances feel normal.</div>
+            <hr><div class="lab">How long</div><div class="txt">About 7 minutes. You can stop and come back any time.</div>
+          </div>
+        </div>
+        <p class="cap">Every journey opens on the same card: why, how long and what you'll come away with. Each one carries its own painted object, here the closed compass.</p>
+      </div>
+      <div class="panel c-6">
+        <div class="eyebrow">Answers that move on</div>
+        <div class="stage dusk">
+          <div class="pills" id="pills" role="group" aria-label="What did you find?">
+            <button class="pick" type="button">Everything looks okay.</button>
+            <button class="pick" type="button">I have less money than I expected.</button>
+            <button class="pick" type="button">A bill is coming up I need to plan for.</button>
+            <button class="pick" type="button">I spent more than I realized.</button>
+          </div>
+          <span class="tagline" id="pills-said">What did you find?</span>
+        </div>
+        <p class="cap">Answers are buttons, not radio rows. The chosen one deepens to Midnight and takes the gold mark, the rest step back, and the page moves on by itself after 0.7 seconds.</p>
+      </div>
+      <div class="panel c-8">
+        <div class="eyebrow">The feeling scale</div>
+        <div class="stage">
+          <div class="scale-ui">
+            <div class="read" id="sc-read">Right now, thinking about my finances feels…</div>
+            <div class="track" id="sc-track" role="slider" tabindex="0" aria-label="How thinking about your finances feels" aria-valuemin="1" aria-valuemax="7" aria-valuenow="3">
+              <div class="fill" id="sc-fill"></div>
+              <div class="ghost" id="sc-ghost" title="A week ago"></div>
+              <div class="knob" id="sc-knob"></div>
+            </div>
+            <div class="anchors"><span>Overwhelming</span><span>Intimidating</span><span>Manageable</span><span>Mostly under control</span></div>
+            <div class="said" id="sc-said">The ring is where you were a week ago.</div>
+          </div>
+        </div>
+        <p class="cap">Seven points, with the four words the person can relate to as anchors. A week later the scale asks again with last week's mark showing, so even a one-step move gets noticed.</p>
+      </div>
+      <div class="panel c-4">
+        <div class="eyebrow">Path and buttons</div>
+        <div class="stage">
+          <div class="path"><div class="path-top"><span>3 of 8 · Break the loop</span><span>About 4 min left</span></div><div class="path-line"><span class="done"></span><span class="here"></span></div></div>
+          <div class="btns" style="margin-top:14px"><a class="btn" href="#components">Turn information into action</a><a class="textbtn" href="#components">Stop here for today</a></div>
+        </div>
+        <p class="cap">Progress is the only gold on the screen. Buttons say what happens next, never just "Continue".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="worlds">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Worlds</div>
+      <h2>Every journey is its own place, with its own way to play.</h2>
+      <p class="lede">The paintings share one house style, but no two journeys share a world or a signature interaction. The light changes from section to section, and after two light sections the next one goes darker.</p>
+    </div>
+    <div class="worlds-grid">
+      <article class="world"><div class="art"><img src="img/scene-avoidMoorSun.jpg" alt="A moor at sunrise with golden grasses"></div><span class="tag">Stop Avoiding My Finances</span><h3>The moor and the compass</h3><p class="mech">Twist the knob and flick the lid open. Walk the avoidance loop round the dial, then hold to break it and the glass shatters.</p></article>
+      <article class="world"><div class="art"><img src="img/scene-mmtGarden.jpg" alt="A kitchen garden with raised beds, a stone wall and an olive tree"></div><span class="tag">Money &amp; Me Time · new</span><h3>The kitchen garden</h3><p class="mech">Drag the watering can over a bed and pour. Each week's check-in grows a seedling, and your day blossoms on the tree.</p></article>
+      <article class="world"><div class="art"><img src="img/scene-debtThaw.jpg" alt="A snowy valley with a stream starting to thaw"></div><span class="tag">Get Out of Debt</span><h3>The thaw</h3><p class="mech">Debts are cards frozen in ice. The snowball rolls the payments on, frost melts as numbers go in, and crocuses come up at the end.</p></article>
+      <article class="world"><div class="art"><img src="img/scene-bucket-mountain.jpg" alt="A snowy peak at blue hour above the clouds"></div><span class="tag">Your Bucket List</span><h3>Altitude</h3><p class="mech">The darkest section, in the blue hour. Plant a flag, fill a cloud, plot a route and climb to the summit.</p></article>
+      <article class="world"><div class="art"><img src="img/scene-valuesGrove.jpg" alt="Cypress trees on a hill at dusk"></div><span class="tag">Your Values</span><h3>The grove at dusk</h3><p class="mech">Swipe a deck of 24 values by gut feel, then hold to keep your five. A bead of light and confetti close it.</p></article>
+      <article class="world"><div class="art"><img src="img/scene-sparkField.jpg" alt="Golden-hour hills with a low sun"></div><span class="tag">Your Spark</span><h3>Golden hour</h3><p class="mech">Strike a match to light the campfire, then pick what the app should say to you. Embers rise as you go.</p></article>
+      <article class="world"><div class="art"><img src="img/scene-storyBeginning.jpg" alt="Night hills under a moon with one lit cottage"></div><span class="tag">Your Story</span><h3>The only night</h3><p class="mech">An interview about where your money habits came from, told by lantern light, with affirmations under the stars.</p></article>
+      <article class="world"><div class="art"><img src="img/scene-progressLake.jpg" alt="A still lake in pearl morning light with a jetty"></div><span class="tag">My Progress</span><h3>Still water</h3><p class="mech">Your week reflected on a still lake. Each milestone drops a stone, and the rings cross the water. No confetti here.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="objects">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Illustration</div>
+      <h2>Every object means something.</h2>
+      <p class="lede">Objects are cut out and live on the screen: the compass you open, the can you pour, the snowball you roll. Nothing is there just to decorate. A cast of Wild Cards (a crab, a toaster, a cactus, a piggy bank) brings some warmth to the habit-building screens.</p>
+    </div>
+    <div class="obj-row">
+      <div class="obj"><img src="img/obj-avoid-compass-closed.png" alt="Brass compass"></div>
+      <div class="obj"><img src="img/obj-mmt-can.png" alt="Watering can"></div>
+      <div class="obj"><img src="img/obj-bucket-balloon.png" alt="Hot-air balloon"></div>
+      <div class="obj"><img src="img/obj-debt-snowball.png" alt="Snowball"></div>
+      <div class="obj"><img src="img/obj-debt-crocus.png" alt="Crocus"></div>
+      <div class="obj"><img src="img/obj-spark-campfire.png" alt="Campfire"></div>
+      <div class="obj"><img src="img/obj-spark-lighthouse.png" alt="Lighthouse"></div>
+      <div class="obj"><img src="img/obj-values-gate.png" alt="Garden gate"></div>
+      <div class="obj"><img src="img/obj-story-lantern.png" alt="Lantern"></div>
+      <div class="obj"><img src="img/obj-vision-kite.png" alt="Kite"></div>
+      <div class="obj"><img src="img/obj-way-bench.png" alt="Bench"></div>
+      <div class="obj"><img src="img/obj-progress-stone-gold.png" alt="Gold stepping stone"></div>
+      <div class="obj"><img src="img/obj-wild-piggy.png" alt="Wild Card: piggy bank"></div>
+      <div class="obj"><img src="img/obj-wild-toaster.png" alt="Wild Card: toaster"></div>
+      <div class="obj"><img src="img/obj-wild-cactus.png" alt="Wild Card: cactus"></div>
+      <div class="obj"><img src="img/obj-wild-wallet.png" alt="Wild Card: wallet"></div>
+    </div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Motion and interaction</div>
+      <h2>Small games, so it doesn't feel like a form.</h2>
+      <p class="lede">Every journey asks real questions about money. The interactions turn each answer into something you do with your hands, and the timing is tuned so it never feels slow.</p>
+    </div>
+    <div class="motion-grid">
+      <div class="mlist">
+        <div class="mrow"><span class="t">0.7s<small>Pick</small></span><div><b>Answers move on by themselves</b><p>Long enough to see your choice land, short enough that you never wait for the app.</p></div></div>
+        <div class="mrow"><span class="t">Hold<small>Commit</small></span><div><b>Big moments ask for a press and hold</b><p>Breaking the loop or keeping your five values: a ring fills under your finger, then the moment plays.</p></div></div>
+        <div class="mrow"><span class="t">Tap<small>Read</small></span><div><b>Tap anywhere to read on</b><p>Reading pages don't have a button to find. A quiet "Tap to continue" waits at the foot of the screen.</p></div></div>
+        <div class="mrow"><span class="t">450ms<small>Guard</small></span><div><b>No accidental double taps</b><p>A button ignores presses for 450 ms after it appears, so one excited tap can't skip a page.</p></div></div>
+        <div class="mrow"><span class="t">Calm<small>Access</small></span><div><b>Reduced motion respected</b><p>With reduced motion on, shatters become fades, pours finish at once, and nothing flies.</p></div></div>
+      </div>
+      <div class="pair">
+        <figure style="margin:0"><div class="phone"><img src="img/screen-avoid-loop.jpg" alt="The avoidance loop drawn round a compass with four stages, and a handwritten caret adding the word more"></div><figcaption>The second time round the loop, a handwritten caret writes in "more".</figcaption></figure>
+        <figure style="margin:0"><div class="phone"><img src="img/screen-avoid-scale.jpg" alt="The seven-point feeling scale with a gold fill"></div><figcaption>The feeling scale: seven points, four anchor words.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screens" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Screens</div>
+      <h2 style="color:var(--ivory)">From the first hello to the weekly check-in.</h2>
+      <p class="lede">A sample of the app as it runs today, on a phone. Scroll sideways for more.</p>
+    </div>
+    <div class="strip" tabindex="0" aria-label="App screens, scroll sideways">
+      <figure><div class="phone"><img src="img/screen-Start.jpg" alt="Start screen"></div><figcaption><b>Welcome</b>Changing how you relate to money, in a few minutes a day.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-home.jpg" alt="Home screen with streak and roadmap"></div><figcaption><b>Home</b>The day's step, the streak and the roadmap.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-vision-6.jpg" alt="Your Vision"></div><figcaption><b>Your Vision</b>Starts with what you want, not your numbers.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-story-25.jpg" alt="Your Story at night"></div><figcaption><b>Your Story</b>Your own words read back to you.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-spark-90.jpg" alt="Your Spark word pills"></div><figcaption><b>Your Spark</b>"What do you want the app to say to you?"</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-bucket-113.jpg" alt="Bucket List ranking"></div><figcaption><b>Your Bucket List</b>Rank what matters most right now.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-way-67.jpg" alt="Your Way timeline"></div><figcaption><b>Your Way</b>Three sections in, and how far you've come.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-debt-1.jpg" alt="Get Out of Debt opening"></div><figcaption><b>Get Out of Debt</b>"Something about debt has been sitting on your chest."</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-debt-9.jpg" alt="Debt feeling check"></div><figcaption><b>Get Out of Debt</b>Where you started, marked in the answer.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-avoid-door.jpg" alt="Stop Avoiding door card"></div><figcaption><b>Stop Avoiding <span class="new">New</span></b>The journey's door card.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-avoid-maybe.jpg" alt="Maybe you don't want to check your account balance"></div><figcaption><b>Stop Avoiding <span class="new">New</span></b>"Maybe you don't want to check your account balance."</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-mmt-door.jpg" alt="Money and Me Time door card"></div><figcaption><b>Money &amp; Me Time <span class="new">New</span></b>A check-in you look forward to.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-mmt-plan.jpg" alt="Money and Me Time standing date"></div><figcaption><b>Money &amp; Me Time <span class="new">New</span></b>Your standing date, in the garden.</figcaption></figure>
+      <figure><div class="phone"><img src="img/screen-progress-103.jpg" alt="My Progress at the lake"></div><figcaption><b>My Progress</b>"Most progress trackers count what you did."</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="close"><div class="wrap"><h2>From a system to a whole app.</h2><div class="cta-row"><a class="btn" href="/work/money-from-the-inside-out/">Back to the project</a><a class="textbtn" href="/#work">Back to Sam’s portfolio</a></div></div></section>
+
+<footer>
+  <div class="wrap">Money from the Inside Out, created by Laura Enock. Product design, visual system, illustration direction and build by Sam Jordan. Built with React Native and Expo. Design-system presentation, October 2026.</div>
+</footer>
+
+<script>
+(function () {
+  // Answers: the chosen one deepens, the rest step back; it resets so it can be tried again.
+  var pills = document.getElementById('pills');
+  var said = document.getElementById('pills-said');
+  var timer = null;
+  pills.addEventListener('click', function (e) {
+    var b = e.target.closest('.pick');
+    if (!b) return;
+    pills.querySelectorAll('.pick').forEach(function (p) { p.classList.remove('on'); });
+    b.classList.add('on');
+    pills.classList.add('chosen');
+    said.textContent = 'Moving on in 0.7 seconds…';
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      said.textContent = 'Moved on. Tap another to try again.';
+      setTimeout(function () { pills.classList.remove('chosen'); b.classList.remove('on'); said.textContent = 'What did you find?'; }, 1600);
+    }, 700);
+  });
+
+  // The feeling scale: seven points, four anchors, last week's mark as a ring.
+  var track = document.getElementById('sc-track');
+  var fill = document.getElementById('sc-fill');
+  var knob = document.getElementById('sc-knob');
+  var ghost = document.getElementById('sc-ghost');
+  var read = document.getElementById('sc-read');
+  var out = document.getElementById('sc-said');
+  var words = ['Overwhelming', 'Between overwhelming and intimidating', 'Intimidating', 'Between intimidating and manageable', 'Manageable', 'Between manageable and mostly under control', 'Mostly under control'];
+  var before = 3, now = 3;
+  var pos = function (i) { return (4 + (i - 1) * (92 / 6)) + '%'; };
+  for (var i = 1; i <= 7; i++) { var d = document.createElement('span'); d.className = 'dot'; d.style.left = pos(i); track.appendChild(d); }
+  ghost.style.left = pos(before);
+  function set(i, quiet) {
+    now = Math.max(1, Math.min(7, i));
+    knob.style.left = pos(now);
+    fill.style.width = 'calc(' + pos(now) + ' + 4px)';
+    track.setAttribute('aria-valuenow', now);
+    track.setAttribute('aria-valuetext', words[now - 1]);
+    if (quiet) return;
+    read.textContent = words[now - 1];
+    out.textContent = now > before ? 'You’re already feeling a little better about it.' : now === before ? 'Steady. That counts too.' : 'A harder week. You still looked, and that matters.';
+  }
+  set(3, true);
+  track.addEventListener('click', function (e) {
+    var r = track.getBoundingClientRect();
+    var f = (e.clientX - r.left) / r.width;
+    set(Math.round((f - .04) / (.92 / 6)) + 1);
+  });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { set(now + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { set(now - 1); e.preventDefault(); }
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "type": "user-supplied-screenshot",
+  "source": "/Users/admin/Documents/S23/outputs/portfolio/07-member-checkin.png",
+  "prompt": "User-supplied S23 Lifestyle prototype screenshot 07: member check-in on a phone. Client proposal, prototype, sample data. Internal DEMO badge preserved. No photograph of any person.",
+  "processing": "Converted at native 420×900; WebP quality 88. No crop, retouch or recolour.",
+  "createdAt": "2026-10-12T10:50:56.639Z",
+  "tool": "scripts/prepare-project-media.mjs"
+}

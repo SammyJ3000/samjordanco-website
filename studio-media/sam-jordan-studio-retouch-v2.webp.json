@@ -1,0 +1,8 @@
+{
+  "type": "local-dental-retouch",
+  "tool": "built-in image_gen",
+  "source": "/Users/admin/.codex/generated_images/01a1258d-da91-75f2-bd66-00c8e3a67bc1/exec-5361dd88-c6a9-4abc-bbe5-282e634245eb.png",
+  "editTarget": "public/studio-media/sam-jordan-studio-retouch.webp",
+  "edit": "Subtle natural whitening and gentle alignment of visible teeth.",
+  "prompt": "scrollcraft/builds/portfolio-v6/portrait-teeth-prompt.md"
+}

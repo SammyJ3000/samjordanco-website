@@ -1,0 +1,8 @@
+{
+  "type": "user-supplied-screenshot",
+  "source": "/Users/admin/Documents/S23/outputs/portfolio/06-front-desk.png",
+  "prompt": "User-supplied S23 Lifestyle prototype screenshot 06: front desk with live floor allocation. Client proposal, prototype, sample data. Internal PROTOTYPE · SAMPLE DATA badge preserved. No photograph of any person.",
+  "processing": "Converted at native 1440×950; WebP quality 88. No crop, retouch or recolour.",
+  "createdAt": "2026-10-12T10:50:56.595Z",
+  "tool": "scripts/prepare-project-media.mjs"
+}

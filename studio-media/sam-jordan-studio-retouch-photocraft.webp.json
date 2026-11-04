@@ -1,0 +1,17 @@
+{
+  "source": "scrollcraft/builds/portfolio-v6/portrait-comparison/photocraft-whitening.png",
+  "editor": "PhotoCraft MCP",
+  "edit": "Masked hue/saturation adjustment: saturation -38, lightness +4. No reshaping.",
+  "export": "Lossless WebP; no resizing or additional image edits.",
+  "approvedByUser": true,
+  "verification": {
+    "changedPixels": 3178,
+    "changedBounds": {
+      "minX": 497,
+      "minY": 720,
+      "maxX": 638,
+      "maxY": 749
+    },
+    "changedPixelsOutsideMouth": 0
+  }
+}

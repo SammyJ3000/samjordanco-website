@@ -1,0 +1,12 @@
+{
+  "provider": "Higgsfield",
+  "requestedModel": "nano_banana_pro",
+  "reportedModel": "nano_banana_2",
+  "jobId": "674679b9-4a0d-4eba-b93f-355dc7a3a272",
+  "source": "Approved first portrait master; not rejected v2",
+  "sourcePath": "/Users/admin/.codex/generated_images/01a1258d-da91-75f2-bd66-00c8e3a67bc1/exec-44a91946-00bd-4d28-bf14-7f032d9dfb3b.png",
+  "resultURL": "https://d8j0ntlcm91z4.cloudfront.net/user_3EywsjJW7iZITMlKNBFNYgPegrC/hf_20261104_092946_674679b9-4a0d-4eba-b93f-355dc7a3a272.png",
+  "prompt": "Make a tiny, localized professional photographic retouch to this exact supplied portrait. The ONLY change is the visible teeth within the existing smile: gently reduce the yellow tone by about one shade to natural warm ivory, and very subtly tidy uneven tooth edges. Keep the exact tooth count, natural individual shapes, gaps and realistic enamel shading. No veneers or bright white uniform teeth. Keep the lips, gums, smile width and facial expression exactly unchanged. Outside the teeth, preserve the supplied photograph as closely as possible: same person, face, skin pores, freckles, fine wrinkles, eyes, hair strands, beard, clothes, framing, lighting, colour grading and soft neutral charcoal lilac background. Do not sharpen, relight, beautify, redraw or add skin or fabric texture. No crosshatching, etched lines, patterned grain, worm-like microcontrast, synthetic detail, crispy edges, plastic skin or painterly texture. A minimal dental colour correction to an existing photograph, with the rest of the original photo left alone.",
+  "changes": "Higgsfield dental retouch; WebP export only, no local image retouching",
+  "date": "2026-11-04"
+}

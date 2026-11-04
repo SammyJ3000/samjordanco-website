@@ -74,6 +74,38 @@
       "bytes": 40814,
       "origin": "Pre-existing Sam Jordan portfolio image: MetroNest maintenance dashboard, existing 1200-pixel website derivative copied unchanged.",
       "processing": "Exact copy of existing 1200-pixel WebP; binary SHA-256 verified unchanged."
+    },
+    {
+      "filename": "s23-front-desk.webp",
+      "width": 1440,
+      "height": 950,
+      "bytes": 76250,
+      "origin": "User-supplied S23 Lifestyle prototype screenshot 06: front desk with live floor allocation. Client proposal, prototype, sample data. Internal PROTOTYPE · SAMPLE DATA badge preserved. No photograph of any person.",
+      "processing": "Converted at native 1440×950; WebP quality 88. No crop, retouch or recolour."
+    },
+    {
+      "filename": "s23-check-in.webp",
+      "width": 420,
+      "height": 900,
+      "bytes": 12918,
+      "origin": "User-supplied S23 Lifestyle prototype screenshot 07: member check-in on a phone. Client proposal, prototype, sample data. Internal DEMO badge preserved. No photograph of any person.",
+      "processing": "Converted at native 420×900; WebP quality 88. No crop, retouch or recolour."
+    },
+    {
+      "filename": "halden-data-health.webp",
+      "width": 1800,
+      "height": 1296,
+      "bytes": 108354,
+      "origin": "User-supplied Halden product demo screenshot 07: data health. Every figure shown is fictional demonstration data. Internal DEMO · FICTIONAL DATA badge preserved.",
+      "processing": "Resized from 3000×2160 to 1800×1296 preserving aspect ratio; WebP quality 88. No crop, retouch or recolour."
+    },
+    {
+      "filename": "halden-before-members.webp",
+      "width": 1800,
+      "height": 840,
+      "bytes": 217156,
+      "origin": "User-supplied Halden \"before\" screenshot 01: the invented member spreadsheet the demo was built from. Every name, contact detail, date and note is fictional. FICTIONAL DATA badge composited top right at source resolution; nothing else altered.",
+      "processing": "FICTIONAL DATA badge composited top right at 668×111px on the 3000px source. Resized from 3000×1400 to 1800×840 preserving aspect ratio; WebP quality 88. No crop, retouch or recolour."
     }
   ]
 }
